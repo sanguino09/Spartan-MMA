@@ -202,16 +202,32 @@ Every page follows this structure:
 | Masonry | `.gallery` with `.gs-item` | Gallery grid layout |
 | html2canvas | Used in `downloadSchedule()` | Schedule table to PNG export |
 
+## Datos duplicados: mantener TODO sincronizado
+
+**Regla del propietario:** cuando se cambie un precio, un horario o una clase, el cambio debe quedar
+igual en **todas** las páginas donde aparece. Nunca actualizar solo una.
+
+Fuentes de verdad y dónde se repiten:
+
+| Dato | Fuente de verdad | Copias que hay que actualizar a la vez |
+|------|------------------|----------------------------------------|
+| Tarifas (1/2/3 disciplinas, Kids, MMA Juvenil) | `prices.html` | Tarjetas `.ps-item` en `mmaPage.html`, `jjbPage.html`, `grapPage.html` (1/2/3 disciplinas), `mmaPage.html` (MMA Juvenil) y `kidsPage.html` (BJJ Spartan Kids) |
+| Horario de clases | `class-timetable.html` (tabla `#toledo_table`) | Tabla de la sección `.class-timetable-section` en `mmaPage.html` (MMA + MMA Juvenil), `jjbPage.html` (BJJ) y `grapPage.html` (Grappling) |
+
+Antes de dar un cambio por terminado, buscar el dato antiguo en todo el repo
+(p. ej. `grep -rn "€ 60" --include=*.html .`) y comprobar que no queda ninguna copia desactualizada.
+`404.html` contiene precios de la plantilla original dentro de un comentario; no se muestran.
+
 ## Common Tasks
 
 ### Update class schedule
-Edit `class-timetable.html` - modify the `<table>` inside `#toledo_table`. Each cell uses `data-tsmeta` for location filtering.
+Edit `class-timetable.html` - modify the `<table>` inside `#toledo_table`. Each cell uses `data-tsmeta` for location filtering. Then update the same classes in the discipline pages (see "Datos duplicados").
 
 ### Add a team member
 Edit `team.html` - add a new `.ts-slider` item following the existing card pattern with photo, name, and role.
 
 ### Update prices
-Edit `prices.html` - modify the pricing cards directly in the HTML.
+Edit `prices.html` - modify the pricing cards directly in the HTML. Then update the same cards in the discipline pages (see "Datos duplicados").
 
 ### Add gallery images
 Edit `gallery.html` - add new `.gs-item` divs inside the `.gallery` container with `data-setbg` attributes pointing to image paths.

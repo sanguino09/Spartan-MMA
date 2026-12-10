@@ -211,7 +211,7 @@ Fuentes de verdad y dónde se repiten:
 
 | Dato | Fuente de verdad | Copias que hay que actualizar a la vez |
 |------|------------------|----------------------------------------|
-| Tarifas (1/2/3 disciplinas, Kids, MMA Juvenil) | `prices.html` | Tarjetas `.ps-item` en `mmaPage.html`, `jjbPage.html`, `grapPage.html` (1/2/3 disciplinas), `mmaPage.html` (MMA Juvenil) y `kidsPage.html` (BJJ Spartan Kids) |
+| Tarifas (1/2/3 disciplinas, Kids, MMA Juvenil) | `prices.html` | Tarjetas `.ps-item` en `mmaPage.html`, `jjbPage.html`, `grapPage.html` (1/2/3 disciplinas), `mmaPage.html` (MMA Juvenil) y `kidsPage.html` (BJJ Spartan Kids, ahora oculta en un comentario en ambas páginas porque no hay clases de BJJ Kids en el horario) |
 | Horario de clases | `class-timetable.html` (tabla `#toledo_table`) | Tabla de la sección `.class-timetable-section` en `mmaPage.html` (MMA + MMA Juvenil), `jjbPage.html` (BJJ) y `grapPage.html` (Grappling) |
 
 Antes de dar un cambio por terminado, buscar el dato antiguo en todo el repo
